@@ -32,17 +32,19 @@ async function ovo() {
   const L = linhas($);
   fs.mkdirSync('debug', { recursive: true });
   fs.writeFileSync('debug/ceasa.txt', L.filter(c => /BH|OVO|UNIDADE|PRODUTO|DATA|\d{2}\/\d{2}\/\d{4}/i.test(c.join(' '))).slice(0, 60).map(c => c.join(' | ')).join('\n'));
-  // cabeçalho: linha que menciona "Grande BH" (ou "BH")
-  let col = -1, cab = null;
-  for (const c of L) { const i = c.findIndex(x => /GRANDE\s*B\.?\s*H|^BH$|BELO HORIZONTE/.test(semAcento(x))); if (i >= 0) { col = i; cab = c; break; } }
-  const linha = L.find(c => /^OVOS?\b/.test(semAcento(c[0] || '')) && /30\s*DZ/.test(semAcento(c.join(' ')))) || L.find(c => /OVO/.test(semAcento(c.join(' '))) && /30\s*DZ/.test(semAcento(c.join(' '))));
-  if (!linha) throw new Error('linha de OVOS 30 DZ não encontrada');
+  const texto = limpa($('body').text());
   let v = NaN;
-  if (col >= 0 && cab) { const desloc = cab.length - linha.length; const x = linha[col - desloc]; if (x && PRECO.test(x)) v = numero(x); }
-  if (!isFinite(v)) { const precos = linha.filter(x => PRECO.test(x)); if (precos.length) v = numero(precos[0]); } // Grande BH costuma ser a 1ª unidade
-  let d = null;
-  for (const c of [cab || [], ...L]) { for (const x of c) { if (/GRANDE\s*B\.?\s*H/.test(semAcento(x)) && dataISO(x)) { d = dataISO(x); break; } } if (d) break; }
-  if (!d) { const m = $('body').text().match(/\d{2}\/\d{2}\/\d{4}/); d = m ? dataISO(m[0]) : null; }
+  // 1) tabela: cabeçalho "Produtos | Embalagens | Grande BH | Uberlândia | ..." e linha "OVOS | 30 DZ | 140.00 | ..."
+  const ehBH = x => /^GRANDE\s*B\.?\s*H$/.test(semAcento(x));
+  const cab = L.find(c => c.length >= 4 && c.length <= 14 && c.some(ehBH));
+  const linha = L.find(c => c.length >= 3 && /^OVOS?$/.test(semAcento(c[0])) && /30\s*DZ/.test(semAcento(c[1] || '')));
+  if (cab && linha) { const i = cab.findIndex(ehBH), x = linha[i - (cab.length - linha.length)]; if (x && PRECO.test(x)) v = numero(x); }
+  // 2) conferência pelo texto corrido: o 1º número depois de "OVOS 30 DZ" é a Grande BH (1ª coluna)
+  const mt = texto.match(/OVOS?\s+30\s*DZ\s+(\d[\d.,]*)/i);
+  if (!isFinite(v) && mt) v = numero(mt[1]);
+  if (isFinite(v) && mt && numero(mt[1]) !== v) throw new Error(`leituras diferentes (${v} x ${mt[1]})`);
+  const md = texto.match(/Grande\s*BH\s*-\s*cota[cç][aã]o\s*de:?\s*(\d{2}\/\d{2}\/\d{4})/i);
+  const d = md ? dataISO(md[1]) : null;
   return { v, d, fonte: 'CEASA Minas - Grande BH - OVOS 30 DZ', faixa: [20, 2000] };
 }
 
