@@ -1,0 +1,27 @@
+name: Atualizar preços
+
+on:
+  schedule:
+    # 16h43 e 19h43 de Brasília, de segunda a sábado (o GitHub usa o horário UTC)
+    - cron: '43 19,22 * * 1-6'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  precos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save cheerio@1.0.0
+      - run: node scripts/precos.js
+      - name: Salvar preços
+        run: |
+          git config user.name "granja-tuiuiu-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Atualiza preços" && git push)
