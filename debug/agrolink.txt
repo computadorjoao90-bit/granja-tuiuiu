@@ -1,3 +1,5 @@
+ | Milho Seco Sc 60Kg | Patos de Minas (MG) | 61,00 | ▲ 1,7% | 02/12/26 | Diário | Histórico
+ | Soja em Grão Sc 60Kg | Patos de Minas (MG) | 152,50 | ▼ 3,5% | 02/12/26 | Diário | Histórico
  | Milho Seco Sc 60Kg | Patos de Minas (MG) | 61,00 | ▲ 1,7% | 01/12/26 | Diário | Histórico
  | Soja em Grão Sc 60Kg | Patos de Minas (MG) | 158,00 | ▼ 0,6% | 01/12/26 | Diário | Histórico
  | Milho Seco Sc 60Kg | Patos de Minas (MG) | 61,00 | ▲ 1,7% | 30/11/26 | Diário | Histórico
@@ -16,5 +18,3 @@
  | Soja em Grão Sc 60Kg | Patos de Minas (MG) | 156,50 | ▲ 0,3% | 20/11/26 | Diário | Histórico
  | Milho Seco Sc 60Kg | Patos de Minas (MG) | 61,00 | ▲ 1,7% | 19/11/26 | Diário | Histórico
  | Soja em Grão Sc 60Kg | Patos de Minas (MG) | 156,50 | ▲ 0,3% | 19/11/26 | Diário | Histórico
- | Milho Seco Sc 60Kg | Patos de Minas (MG) | 61,00 | ▲ 1,7% | 18/11/26 | Diário | Histórico
- | Soja em Grão Sc 60Kg | Patos de Minas (MG) | 156,00 | ▲ 0,6% | 18/11/26 | Diário | Histórico
